@@ -1,0 +1,526 @@
+/* 1. Transparent popover container (Zero enclosing dark background) */
+.mac-cc-quick-settings,
+.mac-cc-quick-settings .popup-menu-content,
+.popup-menu-boxpointer.mac-cc-quick-settings,
+.quick-settings-menu.mac-cc-quick-settings,
+.quick-settings-menu.mac-cc-quick-settings .popup-menu-content,
+.quick-settings,
+.quick-settings.popup-menu-content,
+.quick-settings .popup-menu-content,
+.popup-menu-content.quick-settings {
+    -arrow-background-color: transparent !important;
+    -arrow-border-color: transparent !important;
+    -arrow-border-width: 0px !important;
+    -arrow-border-radius: 0px !important;
+    -boxpointer-gap: 0px !important;
+    background-color: transparent !important;
+    background: transparent !important;
+    border: none !important;
+    border-image: none !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border-radius: 0px !important;
+    padding: 0px !important;
+    margin: 0px !important;
+}
+
+.mac-cc,
+.mac-subview {
+    padding: 22px;
+    spacing: 17px;
+    width: 310px;
+    background-color: transparent !important;
+    background: transparent !important;
+    border: none !important;
+    border-image: none !important;
+    box-shadow: none !important;
+    /* MacOS font (San Francisco). It is the only SF present on the system. */
+    font-family: "SF UI Text", sans-serif;
+}
+.mac-title, .mac-sub, .mac-media-title { font-family: "SF UI Text", sans-serif; }
+.mac-row { spacing: 17px; }
+.mac-col { spacing: 17px; width: 146px; }
+
+/* Standard tiles: 146 x 65 - transparency tuned for Liquid Glass and Blur */
+.mac-tile {
+    width: 146px;
+    min-width: 146px;
+    max-width: 146px;
+    height: 65px;
+    border-radius: 32px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    color: white;
+    padding: 0;
+}
+.mac-tile-row { spacing: 8px; padding: 0 10px 0 11px; }
+
+/* ---------------------------------------------------------------------------
+   DEFENCE AGAINST THE GNOME SHELL THEME (here: MacTahoe-Dark)
+
+   Our tiles carry the "quick-toggle" class because Liquid Glass needs it, and
+   the installed theme targets exactly the StBoxLayout children of those tiles:
+
+       .quick-toggle > StBoxLayout      { spacing: 8px;  padding: 0 8px; }
+       .quick-toggle:ltr > StBoxLayout  { padding-left: 20px; }
+
+   The theme only applied that 20px inset where our rules did NOT declare a
+   padding: so the player buttons and the slider row ended up shifted to the
+   right (that was the "off-centre player"). With a selector more specific than
+   the theme's we zero it out explicitly.
+   --------------------------------------------------------------------------- */
+.mac-cc .quick-toggle > .mac-tile-row       { padding: 0 10px 0 11px; spacing: 8px; }
+.mac-cc .quick-toggle > .mac-media-controls { padding: 0; spacing: 0; margin-bottom: 14px; }
+.mac-cc .quick-toggle > .mac-slider-row     { padding: 0; spacing: 7px; }
+
+/* Third rule of the same theme, on the same class: MacTahoe paints a white glow
+   INSIDE every .quick-toggle, i.e. inside our tiles, the media box and the four
+   round buttons (all tagged with "quick-toggle" for Liquid Glass):
+
+       .quick-toggle, .quick-toggle-has-menu, .quick-slider {
+           box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.35) !important;
+       }
+
+   On the wide tiles that blurred inset read as a white line hugging the top
+   edge; on the 65px round buttons it collapsed into a dot. It is the theme's
+   own highlight, drawn ON TOP of the glass, and it fought the glass' own light
+   (which already adds a rim, a specular and a sheen to the same edges). We
+   remove it: the glass is the one that lights these widgets now.
+   The selector is more specific than the theme's, and !important is required
+   because the theme declares it !important. (background-color and padding from
+   that same rule are left alone: the look was tuned with them in place.) */
+.mac-cc .quick-toggle,
+.mac-cc .quick-toggle-has-menu,
+.mac-cc .quick-slider {
+    box-shadow: none !important;
+}
+
+/* Interactive circle inside the tile (e.g. Wi-Fi On/Off).
+   Liquid Glass clears "background-color" on every widget it recognises, so for
+   the bubble I use a background image (background-image): Liquid Glass does not
+   touch it and the bubble survives. The PNGs are white squares with the right
+   transparency, cropped to a circle by the widget's border-radius.
+   (This route was chosen because the player album art also uses
+   url("file://...") and it works.) The paths are RELATIVE to the CSS on
+   purpose: St resolves them against the extension folder, so the extension
+   works in any home directory (do not put absolute /home/... paths or it
+   breaks for everyone else). */
+.mac-bubble {
+    width: 38px;
+    height: 38px;
+    border-radius: 119px;
+    background-image: url("bubble-off.png");
+    color: white;
+}
+.mac-bubble:hover {
+    background-image: url("bubble-hover.png");
+}
+.mac-bubble:checked, .mac-bubble:active {
+    background-image: url("bubble-on.png");
+    color: black;
+}
+.mac-bubble:checked .mac-icon, .mac-bubble:active .mac-icon { color: black; }
+
+/* Interactive text area that opens the drop-down menu */
+.mac-tile-text-btn {
+    background-color: transparent;
+    border-radius: 17px;
+    padding: 5px 7px;
+}
+/* Hover feedback on the tile text (it is what opens the detail panels).
+   background-color here would be cleared by Liquid Glass inside the pod, so it
+   is declared as a gradient instead — see the note above the detail panel. */
+.mac-tile-text-btn:hover {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    outline: none;
+}
+.mac-tile-text-btn:active {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    outline: none;
+}
+.mac-tile-text-btn:focus { box-shadow: none; outline: none; }
+
+.mac-icon { icon-size: 23px; }
+.mac-small { icon-size: 18px; color: rgba(255, 255, 255, 0.85); }
+
+.mac-title { font-size: 12px; font-weight: 600; color: white; }
+.mac-sub { font-size: 10px; font-weight: 500; color: rgba(255, 255, 255, 0.65); }
+
+/* Standalone round buttons (e.g. Dark Mode, Screenshot) */
+.mac-circle {
+    width: 65px;
+    min-width: 65px;
+    max-width: 65px;
+    height: 65px;
+    border-radius: 119px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    color: white;
+    padding: 0;
+}
+.mac-circle .mac-icon { icon-size: 30px; }
+/* Hover and "on" state: I use background images, which Liquid Glass does not
+   touch (otherwise the glass would clear the background-color). While off the
+   button glass stays; while on the solid white circle appears, like on MacOS. */
+.mac-circle:hover {
+    background-image: url("circle-hover.png");
+}
+.mac-circle:checked, .mac-circle:active {
+    background-image: url("circle-on.png");
+    border-color: white;
+    color: black;
+}
+.mac-circle:checked .mac-icon, .mac-circle:active .mac-icon { color: black; }
+.mac-circle:focus { box-shadow: none; outline: none; }
+
+/* Media player box (whole) locked to 146x146 */
+.mac-media {
+    width: 146px;
+    min-width: 146px;
+    max-width: 146px;
+    height: 146px;
+    min-height: 146px;
+    max-height: 146px;
+    border-radius: 29px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    padding: 0;
+}
+
+/* Square album art in the top-left corner (MacOS style) */
+.mac-media-art {
+    width: 46px;
+    min-width: 46px;
+    max-width: 46px;
+    height: 46px;
+    min-height: 46px;
+    max-height: 46px;
+    border-radius: 11px;
+    background-color: rgba(255, 255, 255, 0.15);
+    margin: 16px 0 7px 16px;
+}
+
+/* Track title */
+.mac-media-title { 
+    font-size: 11px; 
+    font-weight: 600; 
+    color: white; 
+    margin: 0 14px 0 16px; 
+}
+
+/* Buttons container aligned at the bottom. The "spacing" is 0: the distance
+   between the buttons comes from their own margins (7px per side = 14px), so
+   the two elastic spacers added in the code can centre the row without
+   distorting the gaps. */
+.mac-media-controls { 
+    spacing: 0;
+    padding: 0;
+    margin-bottom: 14px;
+}
+
+/* Player buttons */
+.mac-media-button,
+.mac-media-button:focus {
+    width: 31px;
+    min-width: 31px;
+    max-width: 31px;
+    height: 31px;
+    min-height: 31px;
+    max-height: 31px;
+    border-radius: 16px; 
+    background-color: transparent; 
+    border-color: transparent;
+    box-shadow: none;
+    color: white;
+    padding: 0;
+    margin: 0 7px;
+}
+.mac-media-button:hover {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    outline: none;
+}
+.mac-media-button:active {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    outline: none;
+}
+.mac-media-button:checked {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    outline: none;
+    color: white;
+}
+.mac-media-button:focus { box-shadow: none; outline: none; }
+
+.mac-media-icon {
+    icon-size: 23px; 
+}
+
+.mac-bubble:focus, .mac-circle:focus, .mac-tile-text-btn:focus { box-shadow: none; }
+
+/* Sliders (Display, Sound) */
+.mac-slider-tile {
+    width: 271px;
+    height: 46px;
+    padding: 10px 19px;
+    /* Same corner radius as the Liquid Glass toggles
+       (quick-settings-toggle-corner-radius = 32.5): if the tile radius were
+       smaller, its corners would stick out of the glass and the "base" below
+       would show. 32.5 is less than half the height (34), so the shape stays
+       valid. */
+    border-radius: 32.5px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    spacing: 1px;
+}
+/* Same minimum height for both rows: the volume row also contains the AirPlay
+   button (26px) and is therefore taller than the brightness one, which used to
+   leave the brightness bar higher up. With the same height fixed, the two bars
+   are aligned (1:1). */
+.mac-slider-row { spacing: 7px; padding: 0; min-height: 28px; }
+.mac-slider-tile .slider {
+    -slider-height: 5px;
+    -slider-background-color: rgba(255, 255, 255, 0.25);
+    -slider-border-color: transparent;
+    -slider-active-background-color: white;
+    -slider-active-border-color: transparent;
+    -slider-border-width: 0px;
+    -slider-handle-radius: 0px;
+    height: 17px;
+    min-width: 132px;
+}
+
+/* AirPlay button next to the volume */
+.mac-airplay {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    border-radius: 119px;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+    padding: 0;
+    box-shadow: none;
+}
+.mac-airplay:hover {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    outline: none;
+}
+.mac-airplay:active {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    outline: none;
+}
+.mac-airplay:focus { box-shadow: none; outline: none; }
+
+/* -------- Detail panels (macOS 26 style) --------
+ * The detail view replaces the main CC inside the same menu. It is tagged with
+ * `quick-toggle` (see pannelli.js buildRoot) so Liquid Glass paints its real
+ * frosted blur over it, exactly like the tiles. Give it the same light base as
+ * the tiles (rgba(255,255,255,0.08)): with a fully transparent pod Liquid Glass
+ * falls back to compositing a dark ancestor colour and the whole sheet turns
+ * progressively black. Width and padding mirror .mac-cc (310 content width). */
+.mac-cc-detail {
+    width: 310px;
+    padding: 12px;
+    spacing: 2px;
+    /* Must match the Liquid Glass toggle corner radius
+       (quick-settings-toggle-corner-radius = 32.5): the detail sheet is a
+       `quick-toggle` pod too, so a smaller radius made its corners stick out of
+       the glass and look broken. */
+    border-radius: 32.5px;
+    background-color: rgba(255, 255, 255, 0.08);
+    background-image: none;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: none;
+    font-family: "SF UI Text", sans-serif;
+    color: white;
+}
+/* Wi-Fi / Bluetooth lists live in a scroll view capped at a normal height, so a
+   long list scrolls instead of stretching the sheet beyond the screen. */
+.mac-panel-scroll {
+    max-height: 252px;
+}
+.mac-panel-scroll .vscrollbar {
+    width: 5px;
+    background-color: transparent;
+    background-image: none;
+}
+.mac-panel-scroll .vscrollbar .slider {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.40);
+    background-gradient-end: rgba(255, 255, 255, 0.32);
+    border-radius: 3px;
+    min-width: 3px;
+}
+.mac-panel-row {
+    spacing: 10px;
+}
+/* NOTE ON "background-gradient" vs "background-color" inside the detail panel:
+   the detail sheet is a Liquid Glass pod, so Liquid Glass writes
+   `background-color: transparent` inline on every St.Widget inside it (see
+   _ensureToggleStyles in its quickSettingsManager.js), which silently wipes out
+   any colour set the normal way. It does NOT touch background-gradient-*, so
+   every fill that has to survive inside a pod (rows, chips, separators, the
+   switch) is declared as a two-stop gradient with start ~= end, which St paints
+   exactly like a solid fill. Same family of workaround as the PNG bubbles the
+   tiles already use. */
+/* A tappable row: rounded, with a soft macOS highlight on hover. */
+.mac-panel-item {
+    border-radius: 10px;
+    background-color: transparent;
+    padding: 7px 10px;
+    transition-duration: 120ms;
+}
+.mac-panel-item:hover {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    outline: none;
+}
+.mac-panel-item:active {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    outline: none;
+}
+.mac-panel-item:focus { box-shadow: none; outline: none; }
+/* Leading icon, optionally on a coloured chip. */
+.mac-panel-icon {
+    icon-size: 17px;
+    color: rgba(255, 255, 255, 0.92);
+}
+.mac-panel-chip {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.16);
+    background-gradient-end: rgba(255, 255, 255, 0.14);
+    padding: 0;
+}
+.mac-panel-chip .mac-panel-icon { icon-size: 16px; }
+/* Chip tints (macOS system colours). A slight top-to-bottom gradient, as on
+   macOS. The tint classes win over .mac-panel-chip because they come later. */
+.mac-chip-blue {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(44, 166, 255, 0.90);
+    background-gradient-end: rgba(10, 132, 255, 0.85);
+}
+.mac-chip-purple {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(213, 124, 255, 0.90);
+    background-gradient-end: rgba(191, 90, 242, 0.85);
+}
+.mac-chip-orange {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 183, 71, 0.90);
+    background-gradient-end: rgba(255, 159, 10, 0.85);
+}
+.mac-chip-green {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(64, 220, 116, 0.90);
+    background-gradient-end: rgba(48, 209, 88, 0.85);
+}
+.mac-chip-gray {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(176, 176, 181, 0.90);
+    background-gradient-end: rgba(152, 152, 157, 0.85);
+}
+.mac-panel-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: white;
+}
+.mac-panel-sub {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.55);
+}
+/* Centered, dimmed note (used for empty / unavailable states). */
+.mac-panel-info {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 10px;
+}
+/* Header: back chevron + bold title, like the macOS detail title bar. */
+.mac-panel-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+}
+.mac-panel-section {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 8px 10px 2px 10px;
+}
+.mac-panel-sep {
+    height: 1px;
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.09);
+    background-gradient-end: rgba(255, 255, 255, 0.07);
+    margin: 4px 6px;
+}
+.mac-panel-header {
+    padding: 2px 10px;
+    spacing: 8px;
+}
+.mac-panel-back .mac-panel-row {
+    spacing: 6px;
+}
+.mac-panel-back .mac-panel-label {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* -------- macOS-style toggle switch (St.Switch is absent in GNOME 50) -------
+ * Track + a JS-positioned knob child. Monochrome like the macOS 27 sheets:
+ * off = a translucent white track, on = a white track with a dark knob.
+ * Gradients again, because the switch lives inside the glass pod. */
+.mac-switch {
+    width: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    height: 22px;
+    border-radius: 11px;
+    background-gradient-direction: vertical;
+    /* Liquid Glass' ambient occlusion darkens anything sitting inside the pod,
+       so the old 0.18 alpha made the OFF track invisible (it read as a "dark"
+       pill). Keep the track clearly lighter than the glass for both states. */
+    background-gradient-start: rgba(255, 255, 255, 0.50);
+    background-gradient-end: rgba(255, 255, 255, 0.42);
+    border: none;
+    padding: 0;
+    spacing: 0;
+}
+.mac-switch:checked {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(64, 170, 255, 0.98);
+    background-gradient-end: rgba(10, 132, 255, 0.96);
+}
+.mac-switch-knob {
+    width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 1);
+    background-gradient-end: rgba(240, 240, 242, 1);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}

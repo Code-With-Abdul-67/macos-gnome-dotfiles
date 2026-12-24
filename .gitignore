@@ -1,0 +1,9 @@
+# local state, never committed
+*.bak
+*.backup
+*.before-*
+*.stock-*
+*.withfix-*
+.DS_Store
+__pycache__/
+*.swp

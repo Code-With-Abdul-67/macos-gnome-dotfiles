@@ -1,0 +1,8 @@
+{
+  "uuid": "cc-single@pulsar.local",
+  "name": "Single Control Center",
+  "description": "Collapses the status glyphs GNOME's Quick Settings button collects into one Control Center glyph, and opens the Quick Settings menu (where macos-control-centre draws its macOS panel) from it.",
+  "shell-version": ["50", "51"],
+  "session-modes": ["user"],
+  "version": 1
+}

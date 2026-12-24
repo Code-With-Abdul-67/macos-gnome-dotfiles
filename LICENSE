@@ -1,0 +1,45 @@
+MIT License — applies to the original content of this repository:
+`install.sh`, `scripts/capture.sh`, `dconf/desktop-theme.ini`, `config/`, `docs/`,
+and the four `@pulsar.local` extensions plus `sysmon@pulsar.local`.
+
+Copyright (c) 2026 Abdul
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+THIRD-PARTY CONTENT
+
+This MIT grant does NOT extend to the vendored themes and extensions. Each keeps
+its upstream licence, and the upstream project is the place to get it:
+
+  WhiteSur GTK theme, MacTahoe GTK / icon themes   GPL-3.0   vinceliuice
+  Blur my Shell                                    GPL-3.0   aunetx
+  Lintel                                           GPL-3.0   eliotBenitez
+  Liquid Glass                                     GPL-3.0   ryohsuke1231
+  Dash2Dock Motion                                 GPL-3.0   Unmade760
+  Astra Monitor                                    GPL-3.0   AstraExt
+  Just Perfection, CoverflowAltTab,
+  AppIndicator Support, Compiz alike magic lamp,
+  AppMenu, Alcatraz, User Themes                   GPL-2.0+  see README credits
+
+They are vendored here only so that one command reproduces one specific desktop;
+if you redistribute this repository, keep these notices with it.
+
+Not included for licensing reasons: SF Pro / SF Pro Rounded (Apple), and the
+JetBrainsMono Nerd Font build (SIL OFL — download it from ryanoasis/nerd-fonts).

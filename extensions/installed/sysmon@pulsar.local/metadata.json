@@ -1,0 +1,13 @@
+{
+  "uuid": "sysmon@pulsar.local",
+  "name": "SysMon Bar",
+  "description": "Two-line system monitor modules in the top bar: temperature + fan RPM, network up/down, power, GPU, CPU and RAM. Clicking a module opens its detail popup (Temps, Network, Sensor, GPU, CPU, RAM) with a history chart and per-sensor rows.",
+  "shell-version": [
+    "50",
+    "51"
+  ],
+  "session-modes": [
+    "user"
+  ],
+  "version": 5
+}

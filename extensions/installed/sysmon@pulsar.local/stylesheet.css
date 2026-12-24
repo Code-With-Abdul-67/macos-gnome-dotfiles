@@ -1,0 +1,425 @@
+/* SysMon Bar — two-line modules for the top bar, and the Stats-style detail
+   popups they open. Bar sizes are deliberately small so six modules fit next
+   to the app menu without pushing the status area around. */
+
+/* ---- the bar ---- */
+
+/* A panel button carries 12px of -natural-hpadding per side (WhiteSur's
+   `#panel .panel-button` rule, which outranks a class-only selector), and six
+   of those would spread the cluster far wider than the old single button.
+   Anchor on #panel so this wins, and let .sysmon-mod supply the rest of the
+   gap. */
+#panel .panel-button.sysmon-button {
+    -natural-hpadding: 4px;
+    -minimum-hpadding: 4px;
+}
+
+.sysmon-box {
+    spacing: 0px;
+}
+
+.sysmon-mod {
+    margin: 0px 5px;
+}
+
+.sysmon-stack {
+    spacing: 0px;
+}
+
+.sysmon-label {
+    font-size: 8px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.sysmon-value {
+    font-size: 10px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.sysmon-icon {
+    color: #ffffff;
+    margin-right: 5px;
+}
+
+.sysmon-dots {
+    margin-right: 5px;
+    spacing: 3px;
+}
+
+.sysmon-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 2px;
+}
+
+.sysmon-dot-up {
+    background-color: #ff5f56;
+}
+
+.sysmon-dot-down {
+    background-color: #3b9cff;
+}
+
+/* ---- Wi-Fi / volume / battery ---- */
+
+#panel .panel-button.sysmon-status {
+    -natural-hpadding: 8px;
+    -minimum-hpadding: 8px;
+}
+
+.sysmon-battery {
+    margin-left: 2px;
+}
+
+/* Third-party tray icons are one panel button each; the theme's 12 px inset on
+   both sides is what makes them sit far apart. */
+#panel .panel-button.sysmon-tray {
+    -natural-hpadding: 4px;
+    -minimum-hpadding: 4px;
+}
+
+/* ---- the status popups ---- */
+
+.sysmon-menu {
+    padding: 10px 12px 10px 12px;
+    width: 250px;
+    spacing: 3px;
+}
+
+.sysmon-menu-head {
+    spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.sysmon-menu-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.sysmon-menu-sub {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.50);
+}
+
+.sysmon-menu-list {
+    spacing: 1px;
+}
+
+.sysmon-menu-row {
+    spacing: 8px;
+    margin: 2px 0;
+}
+
+.sysmon-menu-label {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.sysmon-menu-value {
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.sysmon-wifi-row {
+    spacing: 6px;
+    margin: 1px 0;
+}
+
+.sysmon-wifi-icon {
+    color: rgba(255, 255, 255, 0.80);
+}
+
+.sysmon-wifi-check {
+    color: #4f9dff;
+}
+
+.sysmon-menu-action {
+    margin-top: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.sysmon-menu-action:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.sysmon-menu-action-label {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.90);
+}
+
+.sysmon-slider {
+    margin: 10px 0 6px 0;
+    height: 20px;
+}
+
+/* ---- the popups ---- */
+
+/* No background here: the menu content is made transparent by the liquid-glass
+   extension and its shader paints the glass underneath. */
+.stats-card {
+    padding: 12px;
+    width: 276px;
+}
+
+.stats-head {
+    spacing: 6px;
+}
+
+.stats-head-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.stats-icon {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.stats-rule {
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.10);
+    margin: 8px 0 2px 0;
+}
+
+.stats-section {
+    spacing: 8px;
+    margin: 12px 0 6px 0;
+}
+
+.stats-section-line {
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+.stats-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.stats-gauge-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.stats-block {
+    spacing: 12px;
+    margin-top: 10px;
+}
+
+.stats-block-col {
+    spacing: 10px;
+}
+
+.stats-stats {
+    spacing: 10px;
+    margin-left: 16px;
+}
+
+.stats-stat {
+    spacing: 8px;
+}
+
+.stats-stat-text {
+    spacing: 0px;
+}
+
+.stats-stat-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.stats-stat-label {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.stats-value-up {
+    color: #ff4545;
+}
+
+.stats-value-down {
+    color: #3b7bff;
+}
+
+.stats-chart {
+    margin: 0px;
+}
+
+.stats-axis-label {
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.35);
+    margin: 1px 0 0 2px;
+}
+
+.stats-cores {
+    margin-top: 6px;
+}
+
+.stats-stack {
+    margin: 6px 0 6px 0;
+}
+
+.stats-grid {
+    margin-top: 2px;
+}
+
+.stats-list {
+    spacing: 4px;
+}
+
+.stats-row {
+    spacing: 8px;
+    margin: 1px 0;
+}
+
+.stats-row-label {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.stats-row-value {
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.stats-bullet {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+}
+
+.stats-columns {
+    spacing: 8px;
+    margin-top: 4px;
+}
+
+.stats-column {
+    spacing: 2px;
+}
+
+.stats-column-label {
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.stats-column-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.stats-table {
+    spacing: 3px;
+}
+
+.stats-table-head {
+    margin-bottom: 2px;
+}
+
+.stats-table-head-label {
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.40);
+}
+
+.stats-table-row {
+    spacing: 7px;
+}
+
+.stats-tile {
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+}
+
+.stats-tile-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.stats-proc-name {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.stats-proc-value {
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.stats-fan-bar {
+    margin: 0px 8px;
+}
+
+/* ---- Wi-Fi popup: iOS-style header switch, section labels, badge rows ---- */
+
+.sysmon-wifi-titles {
+    spacing: 0px;
+}
+
+.sysmon-rule {
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.10);
+    margin: 8px 0 2px 0;
+}
+
+.sysmon-wifi-section {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.45);
+    margin: 8px 0 3px 0;
+}
+
+.sysmon-wifi-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 12px;
+    background-color: rgba(10, 132, 255, 0.22);
+    margin-right: 2px;
+}
+
+.sysmon-wifi-lock {
+    color: rgba(255, 255, 255, 0.55);
+    margin: 0 2px;
+}
+
+.sysmon-switch {
+    width: 40px;
+    height: 24px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.sysmon-switch-on {
+    background-color: #0a84ff;
+}
+
+.sysmon-switch-knob {
+    width: 20px;
+    height: 20px;
+    border-radius: 10px;
+    background-color: #ffffff;
+    margin: 2px;
+}
+
+/* liquid-glass sizes the glass from menu.box (uiManager.js:140,
+   _firstHeight([actor, menu.box])). WhiteSur gives .popup-menu-content a
+   4px/12px/17px margin, and that margin is counted into the box allocation,
+   so the glass was painted ~12px too wide each side and 17px too tall at the
+   bottom - an empty glass ring that reads as a second panel behind the card.
+   Zero it so the glass hugs the card (the 4px padding + 4px glass-expand
+   inset stays). */
+.popup-menu.panel-menu .popup-menu-content {
+    margin: 0px !important;
+}

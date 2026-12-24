@@ -1,0 +1,1849 @@
+/* macOS Notification Center Sidebar for Pulsar OS - Liquid Glass UI */
+
+/* 1. Transparent popover container (Zero enclosing dark background) */
+.mac-nc-datemenu,
+.mac-nc-datemenu.popup-menu-content,
+.mac-nc-datemenu .popup-menu-content,
+.popup-menu-content.mac-nc-datemenu,
+.popup-menu-boxpointer.mac-nc-datemenu,
+.datemenu-popover.mac-nc-datemenu,
+.datemenu-popover.mac-nc-datemenu.popup-menu-content,
+.datemenu-popover.mac-nc-datemenu .popup-menu-content,
+.bms-popup-background-dark .mac-nc-datemenu,
+.bms-popup-background-dark .mac-nc-datemenu.popup-menu-content,
+.bms-popup-background-dark .mac-nc-datemenu .popup-menu-content,
+.bms-popup-background-dark .popup-menu-boxpointer.mac-nc-datemenu,
+.bms-popup-background-dark .datemenu-popover.mac-nc-datemenu,
+.bms-popup-surface-dark .mac-nc-datemenu,
+.bms-popup-surface-dark .mac-nc-datemenu.popup-menu-content,
+.bms-popup-surface-dark .mac-nc-datemenu .popup-menu-content,
+.bms-popup-surface-dark .popup-menu-boxpointer.mac-nc-datemenu,
+.bms-popup-surface-dark .datemenu-popover.mac-nc-datemenu {
+    -arrow-background-color: transparent !important;
+    -arrow-border-color: transparent !important;
+    -arrow-border-width: 0px !important;
+    -arrow-border-radius: 0px !important;
+    -boxpointer-gap: 0px !important;
+    background-color: transparent !important;
+    background: transparent !important;
+    border: none !important;
+    border-image: none !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border-radius: 0px !important;
+    padding: 0px !important;
+    margin: 0px !important;
+}
+
+/* 2. Main Root Container */
+.mac-nc-sidebar {
+    padding: 8px 6px;
+    width: auto;
+    min-width: 0px;
+    max-width: 420px; /* the box is sized by the content: card row 354 + 6px
+                         each side. The panel glass is off (liquid-glass
+                         enable-menu-glass=false), so this padding only keeps
+                         the pods off the screen edge. */
+    background-color: transparent !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.mac-nc-scroll {
+    max-height: 900px;
+    /* 0, not 8: the scrollbar overlays the content (overlay_scrollbars), and
+     * this padding made the right glass margin 4px wider than the left one. */
+    padding-right: 0px;
+}
+
+.mac-nc-scroll StScrollBar {
+    padding: 0px;
+}
+
+.mac-nc-scroll StScrollBar StButton#vhandle {
+    background-color: rgba(255, 255, 255, 0.28);
+    border-radius: 3px;
+    width: 4px;
+    margin: 0px;
+}
+
+.mac-nc-scroll StScrollBar StButton#vhandle:hover,
+.mac-nc-scroll StScrollBar StButton#vhandle:active {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.mac-nc-content {
+    spacing: 12px;
+    width: auto;
+    min-width: 0px;
+    max-width: 354px; /* = the card column; the box's glass hugs the cards */
+}
+
+.mac-nc-section {
+    spacing: 8px;
+    width: auto;
+    min-width: 0px;
+    max-width: 354px;
+}
+
+.mac-nc-notif-list {
+    spacing: 4px;
+}
+
+.mac-nc-section-header,
+.mac-nc-notif-header {
+    padding: 2px 4px;
+}
+
+.mac-nc-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.mac-nc-clear-btn {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+.mac-nc-clear-btn:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.mac-nc-widgets {
+    spacing: 16px;
+    width: 354px;
+}
+
+.mac-nc-row {
+    spacing: 16px;
+    width: 354px;
+}
+
+.mac-nc-row > .mac-nc-square {
+    width: 169px !important;
+    min-width: 169px !important;
+    max-width: 169px !important;
+}
+
+.mac-nc-row > .mac-nc-square-open,
+.mac-nc-square-open {
+    width: 100% !important; /* Allow wide cards to take full available width */
+    min-width: 326px !important;
+    max-width: 354px !important;
+}
+
+/* 3. Base Floating Glass Cards
+ *
+ * The widget cards are Liquid Glass "pods": nc.js tags them with `quick-toggle`,
+ * which is exactly what Liquid Glass looks for (the same hook as the Control
+ * Centre tiles). Two consequences:
+ *
+ *  - The drawn corner MUST match the glass corner
+ *    (`quick-settings-toggle-corner-radius` = 32.5). Liquid Glass paints its
+ *    rounded region on the widget's own box: with a smaller radius here the
+ *    drawing sticks out of the glass and the corners look broken. 32.5 is less
+ *    than half of the 168px square cards, so the shape stays valid.
+ *  - The base colour is what Liquid Glass reads as the pod's tint, so it uses
+ *    the same recipe as the Control Centre tiles (a light 8% base plus a 1px
+ *    hairline). A fully transparent pod makes Liquid Glass composite a dark
+ *    ancestor colour instead.
+ *
+ * No `transition` here on purpose: GNOME Shell's CSS has no transitions, the
+ * animations are written in JS.
+ */
+.mac-nc-card {
+    border-radius: 32.5px;
+    padding: 10px 11px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    color: #ffffff !important;
+}
+
+.mac-nc-card:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.32);
+}
+
+.mac-nc-card-inner {
+    spacing: 6px;
+}
+
+.mac-nc-square {
+    width: 48% !important; /* Use percentage for flexibility in rows */
+    min-width: 145px !important;
+    max-width: 180px !important;
+    height: 168px;
+    min-height: 168px;
+    max-height: 168px;
+}
+
+.mac-nc-wide {
+    width: 354px !important;
+    min-width: 354px !important;
+    max-width: 354px !important;
+}
+
+/* Vertical gap between the grid's rows. There was no rule for this box at all,
+ * so St's default spacing (0) made the clock/weather row, the calendar and the
+ * forecast sit flush against each other — their glass pods touched. 16px here
+ * leaves 8px of visible gap after liquid-glass expands each pod by 4px. */
+.mac-nc-widget-stack {
+    spacing: 16px;
+}
+
+/* Defence against shell themes that target quick-toggle children */
+.mac-nc-card.quick-toggle > StBoxLayout,
+.mac-nc-sidebar .quick-toggle > StBoxLayout {
+    padding-left: 0px !important;
+}
+
+/* While one of those pods is showing a panel it must be free to grow: St's
+ * max-height is a cap on the natural height, not a suggestion (see the comment
+ * in pannelli.js), and every panel is taller than the square. The width has to
+ * stay wide enough for the row; with its row-mate hidden the card expands to
+ * the whole row anyway. */
+.mac-nc-square-open {
+    width: 100% !important;
+}
+
+/* 4. Notifications */
+.mac-nc-notif-card {
+    padding: 10px 14px;
+    border-radius: 32.5px;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: auto;
+    max-width: 354px;
+    color: #ffffff !important;
+}
+
+.mac-nc-notif-card:hover {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.mac-nc-notif-top {
+    spacing: 8px;
+}
+
+.mac-nc-notif-icon {
+    icon-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #ffffff;
+}
+
+.mac-nc-notif-app {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    opacity: 0.75;
+    color: #ffffff;
+}
+
+.mac-nc-notif-time {
+    font-size: 10px;
+    opacity: 0.55;
+    color: #ffffff;
+}
+
+.mac-nc-notif-close {
+    width: 20px;
+    height: 20px;
+    border-radius: 119px;
+    padding: 0;
+    background-color: rgba(255, 255, 255, 0.15);
+    opacity: 0.7;
+}
+.mac-nc-notif-close:hover {
+    background-color: rgba(255, 69, 58, 0.85);
+    opacity: 1;
+}
+
+.mac-nc-mini-icon {
+    icon-size: 10px;
+    width: 10px;
+    height: 10px;
+    color: #ffffff;
+}
+
+.mac-nc-notif-title {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 2px;
+    color: #ffffff;
+}
+
+.mac-nc-notif-body {
+    font-size: 11px;
+    opacity: 0.85;
+    margin-top: 2px;
+    color: #ffffff;
+}
+
+.mac-nc-empty-card {
+    padding: 10px 16px;
+    spacing: 10px;
+    border-radius: 32.5px;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: auto;
+    max-width: 354px;
+    min-height: 48px;
+    color: #ffffff !important;
+}
+
+.mac-nc-empty-card:hover {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.mac-nc-empty-icon {
+    icon-size: 16px;
+    width: 16px;
+    height: 16px;
+    opacity: 0.6;
+    color: #ffffff;
+}
+
+.mac-nc-empty-notif {
+    font-size: 12px;
+    opacity: 0.65;
+    color: #ffffff;
+}
+
+.mac-nc-more-notifs-btn {
+    padding: 10px 14px;
+    border-radius: 32.5px;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: auto;
+    max-width: 354px;
+}
+.mac-nc-more-notifs-btn:hover {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+.mac-nc-more-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* 5. Common Card Headers */
+.mac-nc-card-header {
+    spacing: 6px;
+}
+
+.mac-nc-card-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.mac-nc-mini-white {
+    icon-size: 12px;
+    width: 12px;
+    height: 12px;
+    color: #ffffff;
+}
+
+/* 6. Calendar Widget (Real Interactive Month Grid) */
+.mac-nc-calendar-card {
+    padding: 8px 10px;
+}
+
+.mac-nc-cal-month-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #ff453a !important;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.mac-nc-cal-grid {
+    spacing: 2px;
+    margin-top: 2px;
+}
+
+.mac-nc-cal-row {
+    spacing: 2px;
+}
+
+.mac-nc-cal-header-day {
+    font-size: 9px;
+    font-weight: 700;
+    opacity: 0.55;
+    color: #ffffff;
+    width: 18px;
+    text-align: center;
+}
+
+.mac-nc-cal-cell {
+    width: 18px;
+    height: 18px;
+    x-align: center;
+    y-align: center;
+}
+
+.mac-nc-cal-day-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: #ffffff;
+    text-align: center;
+}
+
+.mac-nc-cal-other-month {
+    opacity: 0.3;
+}
+
+.mac-nc-cal-today-bubble {
+    background-color: #ff453a !important;
+    border-radius: 119px;
+    width: 18px;
+    height: 18px;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+.mac-nc-cal-event {
+    font-size: 10px;
+    font-weight: 600;
+    opacity: 0.85;
+    margin-top: 2px;
+    color: #ffffff !important;
+}
+
+/* 7. Tasks Widget */
+.mac-nc-reminders-card {
+    padding: 10px 12px;
+}
+
+.mac-nc-reminders-icon-bg {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background-color: #ff9f0a;
+}
+
+.mac-nc-reminders-list {
+    spacing: 4px;
+}
+
+.mac-nc-check-icon {
+    icon-size: 14px;
+    width: 14px;
+    height: 14px;
+    color: #30d158;
+}
+
+.mac-nc-reminders-status {
+    font-size: 12px;
+    font-weight: 700;
+    color: #30d158;
+}
+
+.mac-nc-reminders-sub {
+    font-size: 10px;
+    opacity: 0.65;
+    color: #ffffff;
+}
+
+/* 8. System Activity Card */
+.mac-nc-stocks-card {
+    padding: 10px 14px;
+}
+
+.mac-nc-stocks-icon {
+    icon-size: 14px;
+    width: 14px;
+    height: 14px;
+    color: #0a84ff;
+}
+
+.mac-nc-stocks-status {
+    font-size: 9px;
+    font-weight: 700;
+    opacity: 0.6;
+    letter-spacing: 0.4px;
+    color: #ffffff;
+}
+
+.mac-nc-stocks-row {
+    spacing: 12px;
+    margin-top: 4px;
+}
+
+.mac-nc-stock-col {
+    spacing: 1px;
+}
+
+.mac-nc-stock-sym {
+    font-size: 9px;
+    font-weight: 700;
+    opacity: 0.65;
+    color: #ffffff;
+}
+
+.mac-nc-stock-price {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.mac-nc-stock-delta {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 6px;
+    margin-top: 2px;
+}
+
+.mac-nc-stock-delta.positive {
+    background-color: rgba(48, 209, 88, 0.25);
+    color: #30d158;
+}
+
+.mac-nc-stock-delta.negative {
+    background-color: rgba(255, 69, 58, 0.25);
+    color: #ff453a;
+}
+
+/* 9. Weather Card */
+.mac-nc-weather-card {
+    padding: 10px 14px;
+}
+
+.mac-nc-weather-city {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.mac-nc-weather-condition {
+    font-size: 10px;
+    opacity: 0.75;
+    color: #ffffff;
+}
+
+.mac-nc-weather-temp {
+    font-size: 26px;
+    font-weight: 300;
+    margin-right: 8px;
+    color: #ffffff;
+}
+
+.mac-nc-weather-big-icon {
+    icon-size: 28px;
+    width: 28px;
+    height: 28px;
+    color: #ffd60a;
+}
+
+.mac-nc-weather-forecast-row {
+    spacing: 6px;
+    margin-top: 8px;
+}
+
+.mac-nc-forecast-pill {
+    spacing: 3px;
+    padding: 4px 2px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.mac-nc-forecast-time {
+    font-size: 9px;
+    font-weight: 600;
+    opacity: 0.75;
+    text-align: center;
+    color: #ffffff;
+}
+
+.mac-nc-forecast-icon {
+    icon-size: 14px;
+    width: 14px;
+    height: 14px;
+    text-align: center;
+    color: #ffd60a;
+}
+
+.mac-nc-forecast-temp {
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+}
+
+/* 10. Music Card */
+.mac-nc-podcasts-card {
+    background: linear-gradient(135deg, rgba(88, 52, 196, 0.88), rgba(138, 92, 246, 0.88)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: #ffffff !important;
+    padding: 10px 12px;
+}
+
+.mac-nc-card-title-white {
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff !important;
+}
+
+/* The music pod: the cover centred and big, the name under it, and the
+ * transport at the bottom. The cover and the name are one block, and that
+ * whole block is the easy target that opens the panel.
+ *
+ * Like the big one in the panel, the artwork is the BACKGROUND of the box:
+ * St crops it with the rounded corners and keeps it centred whatever its
+ * proportions are. */
+/* The artwork of the closed pod.
+ *
+ * The negative margins are not decoration: St centres a child of a vertical
+ * box with its own content box, which leaves the artwork six pixels to the
+ * right of the middle of the pod (measured: the block is centred, the
+ * artwork is +6px). A margin of -12px on both sides moves it back by six,
+ * because St compensates the margin by half in the centring. */
+/* St centres every child of a vertical box six pixels too far to the right
+ * (measured on the artwork of the music pod and on the panel of the
+ * widgets). The way to undo it is a margin on the right of the box: it
+ * shortens the space the children are centred in, and the six pixels move
+ * with it. A margin survives the layout, a translation does not. */
+.mac-nc-music-area {
+    spacing: 4px;
+    margin-right: 12px;
+}
+
+.mac-nc-music-art {
+    width: 76px;
+    height: 76px;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.12);
+    background-size: cover;
+    /* A dark cover would otherwise vanish on the glass: the hairline keeps
+     * the shape of the picture readable. */
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    margin: 2px 0px 0px 0px;
+}
+
+.mac-nc-music-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff !important;
+}
+
+.mac-nc-music-artist {
+    font-size: 9px;
+    text-align: center;
+    opacity: 0.85;
+    color: #ffffff !important;
+}
+
+.mac-nc-music-controls {
+    spacing: 0;
+}
+
+.mac-nc-music-btn {
+    width: 31px;
+    height: 31px;
+    border-radius: 16px;
+    padding: 0;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.mac-nc-music-btn:active .mac-nc-music-icon,
+.mac-nc-music-btn:active .mac-nc-music-play-icon {
+    opacity: 0.55;
+}
+
+.mac-nc-music-icon {
+    icon-size: 15px;
+    color: #ffffff !important;
+}
+
+.mac-nc-music-play-icon {
+    icon-size: 17px;
+    color: #ffffff !important;
+}
+
+/* 11. Battery Card */
+.mac-nc-battery-card {
+    padding: 10px 10px;
+}
+
+.mac-nc-battery-icon {
+    icon-size: 14px;
+    width: 14px;
+    height: 14px;
+    color: #30d158;
+}
+
+.mac-nc-battery-list {
+    spacing: 5px;
+    margin-top: 2px;
+}
+
+.mac-nc-battery-row {
+    spacing: 4px;
+}
+
+.mac-nc-device-icon {
+    icon-size: 14px;
+    width: 14px;
+    height: 14px;
+    color: #30d158;
+}
+
+.mac-nc-device-name {
+    font-size: 10px;
+    font-weight: 500;
+    color: #ffffff;
+    width: 65px;
+    max-width: 65px;
+}
+
+.mac-nc-device-level {
+    font-size: 10px;
+    font-weight: 700;
+    color: #30d158;
+    min-width: 38px;
+    text-align: right;
+}
+
+/* 12. World Clock */
+.mac-nc-worldclock-card {
+    padding: 10px 14px;
+}
+
+.mac-nc-worldclock-icon {
+    icon-size: 14px;
+    width: 14px;
+    height: 14px;
+    color: #0a84ff;
+}
+
+.mac-nc-clocks-row {
+    spacing: 8px;
+    margin-top: 4px;
+}
+
+.mac-nc-clock-col {
+    spacing: 2px;
+    padding: 4px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.mac-nc-clock-city {
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+}
+
+.mac-nc-clock-offset {
+    font-size: 8px;
+    opacity: 0.65;
+    text-align: center;
+    color: #ffffff;
+}
+
+.mac-nc-clock-time {
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 1px;
+    color: #ffffff;
+}
+
+/* 13. Widget detail panels (Fase 2)
+ *
+ * A panel is NOT a pod: it is built inside the widget's own card, so nothing
+ * here draws a background. The Liquid Glass block the user sees behind a panel
+ * is the card's glass, which is the whole point of the rework — one glass block
+ * per widget, like the Control Centre, and the panel inherits it.
+ *
+ * Only typography, separators and the one bar that needs a colour live here.
+ */
+/* The panel lives inside the pod's own glass and has to be exactly as wide
+ * as it: with its own narrower width St leaves it off centre, and the
+ * artwork ends up a few pixels to the right of the glass. 340px is the
+ * content width of the pod (the drawer is 366px wide, the card takes it all
+ * and its padding and border take 26px).
+ *
+ * The negative margins are the same trick as the artwork of the closed pod:
+ * St centres the panel six pixels too far to the right. */
+.mac-nc-panel {
+    spacing: 2px;
+    /* The right margin moves the panel six pixels to the left, the same
+     * distance St leaves it to the right: (340 - 12) / 2 = 164, and
+     * 13 + 164 + 6 = 183, the middle of the glass. */
+    margin: 0px 12px 0px 0px;
+}
+
+/* Only the music panel is narrower than the glass: the artwork sets its
+ * width, so the title, the bar and the transport line up with the cover.
+ * Every other panel keeps the full width of the card it lives in. */
+.mac-nc-panel-music {
+    width: 304px;
+}
+
+/* The wrapper holding the card's normal content while a panel is open. It must
+ * not change anything about how that content was laid out. */
+.mac-nc-panel-main {
+    spacing: 0px;
+}
+
+.mac-nc-panel-head {
+    padding: 0px 0px 2px 0px;
+}
+
+/* macOS back affordance: chevron plus the widget's name, on a soft pill. */
+.mac-nc-panel-back {
+    padding: 2px 8px 2px 6px;
+    border-radius: 9px;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.mac-nc-panel-back:hover {
+    background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.mac-nc-panel-back-inner {
+    spacing: 4px;
+}
+
+.mac-nc-panel-chevron {
+    icon-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.mac-nc-panel-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.mac-nc-panel-sep {
+    height: 1px;
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.16);
+    background-gradient-end: rgba(255, 255, 255, 0.08);
+    margin: 5px 2px;
+}
+
+.mac-nc-panel-section {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 2px 0px 1px 0px;
+}
+
+.mac-nc-panel-note {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 4px 0px;
+}
+
+/* -------- current conditions, at the top of the weather panel -------- */
+.mac-nc-prow-now {
+    spacing: 10px;
+    padding: 2px 0px;
+}
+
+.mac-nc-pnow-text {
+    spacing: 0px;
+}
+
+.mac-nc-pbig-icon {
+    icon-size: 30px;
+    width: 34px;
+    height: 30px;
+    color: #ffffff;
+}
+
+.mac-nc-ptemp {
+    font-size: 26px;
+    font-weight: 300;
+    color: #ffffff;
+}
+
+.mac-nc-pcity {
+    font-size: 11px;
+    opacity: 0.8;
+    color: #ffffff;
+}
+
+/* -------- one row per forecast day --------
+ * The day name expands: it keeps the left edge (macOS puts the weekday there)
+ * and pushes the numbers and the bar to the right as a group. */
+.mac-nc-prow {
+    spacing: 6px;
+    padding: 3px 0px;
+}
+
+.mac-nc-pday {
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.mac-nc-picon {
+    icon-size: 14px;
+    width: 18px;
+    height: 14px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.mac-nc-pmin {
+    font-size: 11px;
+    width: 30px;
+    text-align: right;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.mac-nc-pmax {
+    font-size: 11px;
+    width: 30px;
+    text-align: right;
+    color: #ffffff;
+}
+
+/* Temperature range bar: a track whose width is fixed by CSS (and must stay
+ * equal to TRACK in pannelli.js, because the segment inside is placed with
+ * plain pixel arithmetic) with the day's range painted inside the week's. */
+.mac-nc-pbar {
+    width: 150px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.mac-nc-pbar-fill {
+    height: 4px;
+    border-radius: 2px;
+}
+
+.mac-nc-pbar-freddo {
+    background-color: #64d2ff;
+}
+
+.mac-nc-pbar-fresco {
+    background-color: #40c8e0;
+}
+
+.mac-nc-pbar-mite {
+    background-color: #ffd60a;
+}
+
+.mac-nc-pbar-caldo {
+    background-color: #ff9f0a;
+}
+
+/* 14. The other six widget panels (Fase 2)
+ *
+ * Same rule as section 13: a panel lives inside the widget's own card, so
+ * nothing here paints a background. These are the rows a panel is made of.
+ */
+
+/* -------- a row that opens an application -------- */
+.mac-nc-papp {
+    padding: 5px 4px;
+    border-radius: 9px;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.mac-nc-papp:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.mac-nc-papp-inner {
+    spacing: 8px;
+}
+
+.mac-nc-papp-icon {
+    icon-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.mac-nc-papp-label {
+    font-size: 12px;
+    color: #ffffff;
+}
+
+.mac-nc-papp-chevron {
+    icon-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* -------- label + value -------- */
+.mac-nc-pinfo-row {
+    spacing: 8px;
+    padding: 3px 0px;
+}
+
+.mac-nc-pinfo-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.mac-nc-pinfo-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* -------- a labelled bar (Performance, Battery) -------- */
+.mac-nc-pbar-row {
+    spacing: 4px;
+    padding: 4px 0px;
+}
+
+.mac-nc-pbar-head {
+    spacing: 6px;
+}
+
+.mac-nc-pbar-icon {
+    icon-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.mac-nc-pbar-label {
+    font-size: 12px;
+    color: #ffffff;
+}
+
+.mac-nc-pbar-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* The track is deliberately brighter than the old 16%: the bars sit on the
+ * glass and vanished over light artwork. The width is set inline, in pixels:
+ * see rigaBarra() in pannelli.js. */
+.mac-nc-ptrack {
+    height: 5px;
+    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.42);
+}
+
+.mac-nc-ptrack-fill {
+    height: 5px;
+    border-radius: 3px;
+}
+
+.mac-nc-ptrack-ok {
+    background-color: #30d158;
+}
+
+.mac-nc-ptrack-warn {
+    background-color: #ffd60a;
+}
+
+.mac-nc-ptrack-hot {
+    background-color: #ff453a;
+}
+
+/* -------- transport buttons (music) --------
+ * Apple's transport is plain glyphs on the glass: no circles, no filled
+ * disc. The play glyph is the biggest one and the two skips stay quiet next
+ * to it, as on the phone. The glyphs themselves are the same files the
+ * Control Centre uses (icons/*-symbolic.svg). */
+.mac-nc-pbutton {
+    padding: 0;
+    /* The glyphs are small, the touch target is not: the buttons keep a
+     * comfortable size around them. */
+    min-width: 44px;
+    min-height: 44px;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.mac-nc-pbutton:hover {
+    background-color: transparent !important;
+}
+
+.mac-nc-pbutton:active .mac-nc-pbutton-icon,
+.mac-nc-pbutton:active .mac-nc-pbutton-main-icon {
+    opacity: 0.55;
+}
+
+.mac-nc-pbutton-icon {
+    icon-size: 24px;
+    color: #ffffff;
+}
+
+/* The shuffle and the repeat: smaller, and quiet when they are off. */
+.mac-nc-pbutton-small {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.mac-nc-pbutton-small-icon {
+    icon-size: 22px;
+    color: #ffffff;
+}
+
+.mac-nc-pbutton-main {
+    background-color: transparent !important;
+    min-width: 52px;
+    min-height: 52px;
+}
+
+/* Play and pause are the biggest glyphs on the row, as on the phone: the two
+ * bars of the pause and the rounded triangle of the play read at a glance,
+ * while the skips stay a step smaller. */
+.mac-nc-pbutton-main-icon {
+    icon-size: 36px;
+    color: #ffffff;
+}
+
+.mac-nc-pbutton-skip {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.mac-nc-pbutton-skip-icon {
+    icon-size: 26px;
+    color: #ffffff;
+}
+
+/* Feedback on press for every glyph: shuffle and repeat had none, so they
+ * looked like they could not be clicked at all. */
+.mac-nc-pbutton:active .mac-nc-pbutton-small-icon,
+.mac-nc-pbutton:active .mac-nc-pbutton-skip-icon {
+    opacity: 0.55;
+}
+
+.mac-nc-pcontrols {
+    spacing: 22px;
+    margin-top: 16px;
+}
+
+/* The volume row at the bottom of the phone's player: speaker on the left,
+ * the slider taking the rest. */
+.mac-nc-pvol {
+    spacing: 10px;
+    margin-top: 18px;
+}
+
+.mac-nc-pvol-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 15px;
+    padding: 0;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.mac-nc-pvol-btn:hover {
+    background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.mac-nc-pvol-icon {
+    icon-size: 16px;
+    color: #ffffff;
+}
+
+/* The shell's Slider takes its colours from these custom properties. They are
+ * overridden here so the bar is white on the glass, like the reference, and
+ * the handle is a dot instead of the default ring. */
+.mac-nc-pvol .slider {
+    -barlevel-height: 4px;
+    -barlevel-background-color: rgba(255, 255, 255, 0.22);
+    -barlevel-active-background-color: rgba(255, 255, 255, 0.95);
+    -slider-handle-radius: 6px;
+    color: #222226;
+}
+
+/* -------- music panel: the tall Now Playing card --------
+ * The phone reads its expanded player artwork first, and the artwork is what
+ * makes the card recognisable, so it leads here too and takes the height.
+ *
+ * The artwork is painted as the BACKGROUND of the box, not as an icon inside
+ * it: that is the only way St crops it with the rounded corners and keeps it
+ * in the middle when the album art is not square (an St.Icon ignores the
+ * border-radius and spills out of the box). */
+.mac-nc-phero {
+    /* 302 + the 1px hairline = 304, the width of the panel: the artwork spans
+     * the card exactly like the one in the reference. Square, as it is on the
+     * phone: a rectangle made the cover look cropped. */
+    width: 302px;
+    height: 302px;
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.10);
+    background-size: cover;
+    /* Same reason as the small one: a dark cover needs a hairline to keep
+     * the shape of the picture on the glass. */
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    margin-top: 4px;
+}
+
+.mac-nc-phero-generic {
+    icon-size: 96px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* Title and artist on the left, the "..." on the right: the row under the
+ * artwork of the phone's player is not centred. */
+.mac-nc-pnowhead {
+    spacing: 8px;
+    margin: 14px 0px 0px 0px;
+}
+
+.mac-nc-pnowtext {
+    spacing: 0px;
+}
+
+.mac-nc-pnow-more,
+.mac-nc-pnow-star {
+    width: 30px;
+    height: 30px;
+    border-radius: 15px;
+    padding: 0;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.mac-nc-pnow-more:hover,
+.mac-nc-pnow-star:hover {
+    background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* A glyph, not a themed icon: the outline and the filled star are two
+ * different characters, so the state is visible under every icon theme. */
+.mac-nc-pnow-star-icon {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.mac-nc-pnow-more-dots {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.mac-nc-pmusictitle {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.mac-nc-partist {
+    font-size: 12px;
+    margin-top: 2px;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+/* The progress line, with the elapsed time and what is left on the row under
+ * it. The width of the filled part is inline, in pixels: see the px() helper
+ * and pannelloMusica() in pannelli.js. */
+/* The 20px strip that takes the clicks; the 4px line is drawn inside it. */
+.mac-nc-pprog-hit {
+    height: 20px;
+    margin: 10px 0px 0px 0px;
+}
+
+.mac-nc-pprog {
+    height: 4px;
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.40);
+}
+
+.mac-nc-pprog-fill {
+    height: 4px;
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.98);
+}
+
+/* The white dot on the edge of the played part, as in the reference. The
+ * negative margin centres it on the edge instead of sitting next to it. */
+.mac-nc-pprog-knob {
+    width: 12px;
+    height: 12px;
+    border-radius: 6px;
+    margin-left: -6px;
+}
+
+.mac-nc-ptimes {
+    margin: 8px 0px 0px 0px;
+}
+
+.mac-nc-p-elapsed {
+    font-size: 11px;
+    font-weight: 600;
+    width: 46px;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.mac-nc-p-remaining {
+    font-size: 11px;
+    font-weight: 600;
+    text-align: right;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+/* -------- month grid, panel size -------- */
+.mac-nc-pmonth {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: #ffffff;
+    margin: 2px 0px 4px 0px;
+}
+
+.mac-nc-pweek {
+    spacing: 2px;
+    margin-bottom: 2px;
+}
+
+.mac-nc-pweek-day {
+    width: 32px;
+    font-size: 9px;
+    font-weight: 700;
+    opacity: 0.55;
+    text-align: center;
+    color: #ffffff;
+}
+
+.mac-nc-pcal {
+    spacing: 2px;
+}
+
+.mac-nc-pcal-row {
+    spacing: 2px;
+}
+
+.mac-nc-pcal-cell {
+    width: 32px;
+    height: 32px;
+}
+
+.mac-nc-pcal-day {
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+    color: #ffffff;
+}
+
+.mac-nc-pcal-other {
+    opacity: 0.3;
+}
+
+/* Same red the card uses for today, bigger. */
+.mac-nc-pcal-today {
+    background-color: #ff453a !important;
+    border-radius: 13px;
+    width: 26px;
+    height: 26px;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+/* -------- one event -------- */
+.mac-nc-pevent {
+    spacing: 8px;
+    padding: 2px 0px;
+}
+
+.mac-nc-ptime {
+    font-size: 12px;
+    font-weight: 600;
+    width: 48px;
+    color: #ffffff;
+}
+
+.mac-nc-psummary {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* -------- battery -------- */
+.mac-nc-pbattery {
+    spacing: 2px;
+}
+
+.mac-nc-pbattery-state {
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.8;
+    color: #ffffff;
+    padding-bottom: 2px;
+}
+
+/* -------- world clock -------- */
+.mac-nc-pclock {
+    spacing: 10px;
+    padding: 5px 0px;
+}
+
+.mac-nc-pclock-city {
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.mac-nc-pclock-offset {
+    font-size: 10px;
+    opacity: 0.65;
+    color: #ffffff;
+}
+
+.mac-nc-pclock-time {
+    font-size: 22px;
+    font-weight: 300;
+    color: #ffffff;
+}
+
+/* -------- small variations of the section-13 type scale -------- */
+.mac-nc-ptemp-small {
+    font-size: 17px;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+/* =====================================================================
+ * Reference widget layout — analog clock, compact weather, wide calendar,
+ * tall forecast and the Edit Widgets sheet.
+ *
+ * Everything here is deliberately later in the file than the rules it
+ * refines: St CSS resolves equal specificity by order, so these win over
+ * the square-calendar and old-weather rules above without !important.
+ * ===================================================================== */
+
+/* Analog clock pod: the DrawingArea is the whole content of the pod. */
+.mac-nc-clock-card {
+    padding: 7px;
+}
+
+.mac-nc-clock-face {
+    width: 100%;
+    height: 100%;
+}
+
+/* Compact weather pod */
+.mac-nc-wm {
+    spacing: 2px;
+}
+
+.mac-nc-wm-top {
+    spacing: 4px;
+}
+
+.mac-nc-wm-cityrow {
+    spacing: 3px;
+}
+
+.mac-nc-wm-city {
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.mac-nc-wm-loc {
+    icon-size: 9px;
+    width: 9px;
+    height: 9px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.mac-nc-wm-icon {
+    icon-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: #ffffff;
+}
+
+.mac-nc-wm-mid {
+    margin-top: 2px;
+}
+
+.mac-nc-wm-temp {
+    font-size: 33px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.mac-nc-wm-hilo {
+    spacing: 0px;
+}
+
+.mac-nc-wm-hi {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.mac-nc-wm-lo {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.mac-nc-wm-rows {
+    spacing: 2px;
+    margin-top: 4px;
+}
+
+.mac-nc-wm-row {
+    spacing: 4px;
+}
+
+.mac-nc-wm-key {
+    font-size: 9px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.mac-nc-wm-val {
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+/* Wide calendar: left column of date, right column of month grid */
+.mac-nc-cal-wide {
+    spacing: 14px;
+    padding: 1px 1px;
+}
+
+.mac-nc-cal-left {
+    width: 92px;
+    spacing: 0px;
+}
+
+.mac-nc-cal-weekday {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.mac-nc-cal-bigday {
+    font-size: 38px;
+    font-weight: 700;
+    color: #ffffff;
+    /* No negative margin here: St stores CSS margins unsigned, so a negative
+     * value wraps to ~2^32 and the label reports an infinite natural height,
+     * which then makes the whole drawer's height unbounded. */
+    margin-bottom: 1px;
+}
+
+.mac-nc-cal-right {
+    spacing: 3px;
+}
+
+.mac-nc-cal-month-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.mac-nc-cal-headrow {
+    spacing: 2px;
+    margin-bottom: 1px;
+}
+
+.mac-nc-cal-header-day {
+    width: 24px;
+    font-size: 9px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.55);
+    text-align: center;
+}
+
+.mac-nc-cal-grid {
+    spacing: 1px;
+}
+
+.mac-nc-cal-row {
+    spacing: 2px;
+}
+
+.mac-nc-cal-cell {
+    width: 24px;
+    height: 21px;
+}
+
+.mac-nc-cal-day-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.mac-nc-cal-today-bubble {
+    background-color: #ffffff !important;
+    border-radius: 20px;
+    width: 19px;
+    height: 19px;
+}
+
+.mac-nc-cal-today-num {
+    color: #000000 !important;
+    font-weight: 700 !important;
+}
+
+.mac-nc-cal-event {
+    font-size: 10px;
+    font-weight: 500;
+    opacity: 0.9;
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Tall forecast pod */
+.mac-nc-wcard {
+    spacing: 0px;
+    padding: 11px 13px;
+}
+
+.mac-nc-wcur {
+    spacing: 8px;
+}
+
+.mac-nc-wcur-right {
+    spacing: 0px;
+}
+
+.mac-nc-weather-city {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.mac-nc-weather-temp {
+    font-size: 34px;
+    font-weight: 600;
+    margin-right: 0px;
+    color: #ffffff;
+}
+
+.mac-nc-wcond {
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.mac-nc-whilo {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.mac-nc-weather-big-icon {
+    icon-size: 24px;
+    width: 24px;
+    height: 24px;
+    color: #ffffff;
+}
+
+.mac-nc-rule {
+    background-color: rgba(255, 255, 255, 0.13);
+    height: 1px;
+    margin: 8px 0px;
+}
+
+.mac-nc-hrow {
+    spacing: 0px;
+}
+
+.mac-nc-hcol {
+    spacing: 4px;
+}
+
+.mac-nc-htime {
+    font-size: 9px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+}
+
+.mac-nc-hicon {
+    icon-size: 15px;
+    width: 15px;
+    height: 15px;
+    color: #ffffff;
+}
+
+.mac-nc-htemp {
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+    text-align: center;
+}
+
+.mac-nc-daily {
+    spacing: 4px;
+}
+
+.mac-nc-drow {
+    spacing: 6px;
+}
+
+.mac-nc-dday {
+    width: 32px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.mac-nc-dicon {
+    icon-size: 14px;
+    width: 14px;
+    height: 14px;
+    color: #ffffff;
+}
+
+.mac-nc-dlo {
+    width: 26px;
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.62);
+    text-align: right;
+}
+
+.mac-nc-bar-track {
+    background-color: rgba(255, 255, 255, 0.18);
+    border-radius: 3px;
+}
+
+.mac-nc-bar-fill {
+    background-color: #ffffff;
+    border-radius: 3px;
+}
+
+.mac-nc-dhi {
+    width: 26px;
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+    text-align: right;
+}
+
+/* Edit Widgets pill */
+.mac-nc-edit-pill {
+    padding: 6px 18px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    margin-top: 2px;
+}
+
+.mac-nc-edit-pill:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.mac-nc-edit-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* Edit Widgets sheet */
+.mac-nc-gallery {
+    spacing: 10px;
+}
+
+.mac-nc-gallery-head {
+    padding: 0px 4px;
+}
+
+.mac-nc-gallery-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.mac-nc-gallery-done {
+    padding: 3px 12px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+.mac-nc-gallery-done:hover {
+    background-color: rgba(255, 255, 255, 0.24);
+}
+
+.mac-nc-gallery-done-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.mac-nc-gallery-list {
+    spacing: 6px;
+}
+
+.mac-nc-gallery-row {
+    padding: 8px 10px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mac-nc-gallery-row:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.mac-nc-gallery-row-box {
+    spacing: 10px;
+}
+
+.mac-nc-gallery-icon {
+    icon-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.mac-nc-gallery-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.mac-nc-switch {
+    width: 34px;
+    height: 20px;
+    border-radius: 10px;
+    padding: 3px;
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.mac-nc-switch.on {
+    background-color: #30d158;
+}
+
+.mac-nc-switch-knob {
+    width: 14px;
+    height: 14px;
+    border-radius: 7px;
+    background-color: #ffffff;
+}

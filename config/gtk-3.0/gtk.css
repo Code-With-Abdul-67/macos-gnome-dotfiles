@@ -44,3 +44,132 @@ window.background.chromium menuitem:hover {
     color: white;
 }
 
+/* >>> golden-gate-traffic-lights (macOS 27 style) — begin */
+/* macOS 27 Golden Gate liquid-glass traffic lights.
+   Assets: /home/dark/.local/share/themes-assets/goldengate-titlebuttons
+   Revert: ~/.local/share/debian-admin/backups/gg-buttons-2026-12-24  (see changelog) */
+
+/* ---- GTK4 / libadwaita ---- */
+headerbar windowcontrols button.close,
+.sidebar-pane headerbar windowcontrols button.close,
+headerbar.default-decoration windowcontrols button.close { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-normal.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-normal@2.png")); }
+headerbar windowcontrols button.close:hover,
+.sidebar-pane headerbar windowcontrols button.close:hover,
+headerbar.default-decoration windowcontrols button.close:hover { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-hover.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-hover@2.png")); }
+headerbar windowcontrols button.close:active,
+.sidebar-pane headerbar windowcontrols button.close:active,
+headerbar.default-decoration windowcontrols button.close:active { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-active.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-active@2.png")); }
+headerbar windowcontrols button.close:backdrop,
+.sidebar-pane headerbar windowcontrols button.close:backdrop,
+headerbar.default-decoration windowcontrols button.close:backdrop { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-backdrop.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-backdrop@2.png")); }
+headerbar windowcontrols button.close:backdrop:hover,
+.sidebar-pane headerbar windowcontrols button.close:backdrop:hover,
+headerbar.default-decoration windowcontrols button.close:backdrop:hover { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-backdrop-hover.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-backdrop-hover@2.png")); }
+headerbar windowcontrols button.close:backdrop:active,
+.sidebar-pane headerbar windowcontrols button.close:backdrop:active,
+headerbar.default-decoration windowcontrols button.close:backdrop:active { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-backdrop-active.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-backdrop-active@2.png")); }
+headerbar windowcontrols button.minimize,
+.sidebar-pane headerbar windowcontrols button.minimize,
+headerbar.default-decoration windowcontrols button.minimize { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-normal.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-normal@2.png")); }
+headerbar windowcontrols button.minimize:hover,
+.sidebar-pane headerbar windowcontrols button.minimize:hover,
+headerbar.default-decoration windowcontrols button.minimize:hover { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-hover.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-hover@2.png")); }
+headerbar windowcontrols button.minimize:active,
+.sidebar-pane headerbar windowcontrols button.minimize:active,
+headerbar.default-decoration windowcontrols button.minimize:active { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-active.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-active@2.png")); }
+headerbar windowcontrols button.minimize:backdrop,
+.sidebar-pane headerbar windowcontrols button.minimize:backdrop,
+headerbar.default-decoration windowcontrols button.minimize:backdrop { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-backdrop.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-backdrop@2.png")); }
+headerbar windowcontrols button.minimize:backdrop:hover,
+.sidebar-pane headerbar windowcontrols button.minimize:backdrop:hover,
+headerbar.default-decoration windowcontrols button.minimize:backdrop:hover { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-backdrop-hover.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-backdrop-hover@2.png")); }
+headerbar windowcontrols button.minimize:backdrop:active,
+.sidebar-pane headerbar windowcontrols button.minimize:backdrop:active,
+headerbar.default-decoration windowcontrols button.minimize:backdrop:active { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-backdrop-active.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-backdrop-active@2.png")); }
+headerbar windowcontrols button.maximize,
+.sidebar-pane headerbar windowcontrols button.maximize,
+headerbar.default-decoration windowcontrols button.maximize { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-normal.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-normal@2.png")); }
+headerbar windowcontrols button.maximize:hover,
+.sidebar-pane headerbar windowcontrols button.maximize:hover,
+headerbar.default-decoration windowcontrols button.maximize:hover { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-hover.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-hover@2.png")); }
+headerbar windowcontrols button.maximize:active,
+.sidebar-pane headerbar windowcontrols button.maximize:active,
+headerbar.default-decoration windowcontrols button.maximize:active { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-active.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-active@2.png")); }
+headerbar windowcontrols button.maximize:backdrop,
+.sidebar-pane headerbar windowcontrols button.maximize:backdrop,
+headerbar.default-decoration windowcontrols button.maximize:backdrop { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop@2.png")); }
+headerbar windowcontrols button.maximize:backdrop:hover,
+.sidebar-pane headerbar windowcontrols button.maximize:backdrop:hover,
+headerbar.default-decoration windowcontrols button.maximize:backdrop:hover { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-hover.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-hover@2.png")); }
+headerbar windowcontrols button.maximize:backdrop:active,
+.sidebar-pane headerbar windowcontrols button.maximize:backdrop:active,
+headerbar.default-decoration windowcontrols button.maximize:backdrop:active { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-active.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-active@2.png")); }
+.maximized headerbar windowcontrols button.maximize,
+.fullscreen headerbar windowcontrols button.maximize,
+.maximized .sidebar-pane headerbar windowcontrols button.maximize { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-normal-restore.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-normal-restore@2.png")); }
+.maximized headerbar windowcontrols button.maximize:hover,
+.fullscreen headerbar windowcontrols button.maximize:hover,
+.maximized .sidebar-pane headerbar windowcontrols button.maximize:hover { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-hover-restore.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-hover-restore@2.png")); }
+.maximized headerbar windowcontrols button.maximize:active,
+.fullscreen headerbar windowcontrols button.maximize:active,
+.maximized .sidebar-pane headerbar windowcontrols button.maximize:active { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-active-restore.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-active-restore@2.png")); }
+.maximized headerbar windowcontrols button.maximize:backdrop,
+.fullscreen headerbar windowcontrols button.maximize:backdrop,
+.maximized .sidebar-pane headerbar windowcontrols button.maximize:backdrop { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-restore.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-restore@2.png")); }
+.maximized headerbar windowcontrols button.maximize:backdrop:hover,
+.fullscreen headerbar windowcontrols button.maximize:backdrop:hover,
+.maximized .sidebar-pane headerbar windowcontrols button.maximize:backdrop:hover { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-hover-restore.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-hover-restore@2.png")); }
+.maximized headerbar windowcontrols button.maximize:backdrop:active,
+.fullscreen headerbar windowcontrols button.maximize:backdrop:active,
+.maximized .sidebar-pane headerbar windowcontrols button.maximize:backdrop:active { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-active-restore.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-active-restore@2.png")); }
+
+/* ---- GTK3 ---- */
+headerbar button.titlebutton.close,
+window.csd headerbar button.titlebutton.close { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-normal.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-normal@2.png")); }
+headerbar button.titlebutton.close:hover,
+window.csd headerbar button.titlebutton.close:hover { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-hover.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-hover@2.png")); }
+headerbar button.titlebutton.close:active,
+window.csd headerbar button.titlebutton.close:active { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-active.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-active@2.png")); }
+headerbar button.titlebutton.close:backdrop,
+window.csd headerbar button.titlebutton.close:backdrop { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-backdrop.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-backdrop@2.png")); }
+headerbar button.titlebutton.close:backdrop:hover,
+window.csd headerbar button.titlebutton.close:backdrop:hover { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-backdrop-hover.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-backdrop-hover@2.png")); }
+headerbar button.titlebutton.close:backdrop:active,
+window.csd headerbar button.titlebutton.close:backdrop:active { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-backdrop-active.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-close-backdrop-active@2.png")); }
+headerbar button.titlebutton.minimize,
+window.csd headerbar button.titlebutton.minimize { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-normal.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-normal@2.png")); }
+headerbar button.titlebutton.minimize:hover,
+window.csd headerbar button.titlebutton.minimize:hover { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-hover.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-hover@2.png")); }
+headerbar button.titlebutton.minimize:active,
+window.csd headerbar button.titlebutton.minimize:active { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-active.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-active@2.png")); }
+headerbar button.titlebutton.minimize:backdrop,
+window.csd headerbar button.titlebutton.minimize:backdrop { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-backdrop.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-backdrop@2.png")); }
+headerbar button.titlebutton.minimize:backdrop:hover,
+window.csd headerbar button.titlebutton.minimize:backdrop:hover { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-backdrop-hover.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-backdrop-hover@2.png")); }
+headerbar button.titlebutton.minimize:backdrop:active,
+window.csd headerbar button.titlebutton.minimize:backdrop:active { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-backdrop-active.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-minimize-backdrop-active@2.png")); }
+headerbar button.titlebutton.maximize,
+window.csd headerbar button.titlebutton.maximize { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-normal.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-normal@2.png")); }
+headerbar button.titlebutton.maximize:hover,
+window.csd headerbar button.titlebutton.maximize:hover { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-hover.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-hover@2.png")); }
+headerbar button.titlebutton.maximize:active,
+window.csd headerbar button.titlebutton.maximize:active { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-active.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-active@2.png")); }
+headerbar button.titlebutton.maximize:backdrop,
+window.csd headerbar button.titlebutton.maximize:backdrop { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop@2.png")); }
+headerbar button.titlebutton.maximize:backdrop:hover,
+window.csd headerbar button.titlebutton.maximize:backdrop:hover { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-hover.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-hover@2.png")); }
+headerbar button.titlebutton.maximize:backdrop:active,
+window.csd headerbar button.titlebutton.maximize:backdrop:active { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-active.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-active@2.png")); }
+.maximized headerbar button.titlebutton.maximize,
+.fullscreen headerbar button.titlebutton.maximize { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-normal-restore.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-normal-restore@2.png")); }
+.maximized headerbar button.titlebutton.maximize:hover,
+.fullscreen headerbar button.titlebutton.maximize:hover { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-hover-restore.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-hover-restore@2.png")); }
+.maximized headerbar button.titlebutton.maximize:active,
+.fullscreen headerbar button.titlebutton.maximize:active { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-active-restore.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-active-restore@2.png")); }
+.maximized headerbar button.titlebutton.maximize:backdrop,
+.fullscreen headerbar button.titlebutton.maximize:backdrop { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-restore.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-restore@2.png")); }
+.maximized headerbar button.titlebutton.maximize:backdrop:hover,
+.fullscreen headerbar button.titlebutton.maximize:backdrop:hover { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-hover-restore.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-hover-restore@2.png")); }
+.maximized headerbar button.titlebutton.maximize:backdrop:active,
+.fullscreen headerbar button.titlebutton.maximize:backdrop:active { background-image: -gtk-scaled(url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-active-restore.png"), url("/home/dark/.local/share/themes-assets/goldengate-titlebuttons/gg-maximize-backdrop-active-restore@2.png")); }
+/* <<< golden-gate-traffic-lights — end */

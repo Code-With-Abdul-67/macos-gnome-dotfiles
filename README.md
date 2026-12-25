@@ -1,7 +1,7 @@
 # macOS-style GNOME — dotfiles and installer
 
 A complete, self-contained snapshot of one Debian/GNOME desktop dressed as macOS:
-themes, icons, cursors, wallpaper, **16 GNOME Shell extensions with every one of
+themes, icons, cursors, wallpaper, **17 GNOME Shell extensions with every one of
 their settings**, and the CSS layers that make it read as macOS rather than
 "Adwaita with a wallpaper".
 
@@ -18,21 +18,21 @@ Source machine: Debian testing, **GNOME Shell 50.5**, **Wayland**, 1920x1200.
 |---|---|---|
 | Shell theme (bar, menus, dash, modal dialogs) | `WhiteSur-Dark` | `assets/themes/WhiteSur-Dark.tar.zst` |
 | GTK3 / GTK4 application theme | `WhiteSur-Dark` | same tarball + `config/gtk-3.0`, `config/gtk-4.0` |
-| Icons | `MacTahoe-Glass` (over `MacTahoe-dark`) | `assets/icons/*.tar.zst` |
+| Icons | `MacTahoe-GlassDock` (one-icon overlay over `MacTahoe-Glass`, over `MacTahoe-dark`) — see [docs/05](docs/05-dock-icons.md) | `assets/icons/*.tar.zst` |
 | Cursors | `MacTahoe-light` | `assets/icons/MacTahoe-light.tar.zst` |
 | UI font | `Inter 11` | apt `fonts-inter` |
 | Monospace | `JetBrainsMono Nerd Font 11` | see [Caveats](#caveats) |
 | Wallpaper | macOS Big Sur daylight | `assets/wallpaper/` |
 | Colour scheme | `prefer-dark` | `dconf/desktop-theme.ini` |
 | Window buttons | left, `close,minimize,maximize:` | same |
-| Shell extensions | 16, vendored with settings | `extensions/` |
+| Shell extensions | 17, vendored with settings | `extensions/` |
 | dconf keys | 490 across 47 sections | `dconf/desktop-theme.ini` |
 
 Extension set (all enabled, all vendored):
 
 `user-theme` · `blur-my-shell` · `liquid-glass` · `dash2dock-motion` ·
 `lintel@topbar` · `just-perfection-desktop` · `appmenu` ·
-`appindicatorsupport` · `alcatraz` · `CoverflowAltTab` ·
+`appindicatorsupport` · `alcatraz` · `CoverflowAltTab` · `spotlight@nin` ·
 `compiz-alike-magic-lamp-effect` · `monitor@astraext` · `cc-single@pulsar.local` ·
 `macos-control-centre-lg@pulsar.local` · `macos-notification-center@pulsar.local` ·
 `sysmon@pulsar.local`
@@ -77,7 +77,7 @@ Flags: `--yes` (no prompts) · `--dry-run` · `--no-backup` · `--skip-packages`
    step that needs sudo, and it asks first).
 3. Unpacks the theme and icon sets into `~/.themes` and `~/.local/share/icons`.
 4. Syncs `config/gtk-3.0` and `config/gtk-4.0` into `~/.config/`.
-5. Copies the 16 extensions into `~/.local/share/gnome-shell/extensions/` and
+5. Copies the 17 extensions into `~/.local/share/gnome-shell/extensions/` and
    compiles their GSettings schemas. An extension directory that already exists is
    **mirrored** (`rsync --delete`), so files that are not in this repo are removed
    from it — that is what makes the result identical. Everything else in `$HOME`
@@ -103,10 +103,10 @@ The installer prints the read-back values itself. To check independently:
 
 ```bash
 gsettings get org.gnome.desktop.interface gtk-theme        # 'WhiteSur-Dark'
-gsettings get org.gnome.desktop.interface icon-theme       # 'MacTahoe-Glass'
+gsettings get org.gnome.desktop.interface icon-theme       # 'MacTahoe-GlassDock'
 gsettings get org.gnome.desktop.interface cursor-theme     # 'MacTahoe-light'
 dconf read /org/gnome/shell/extensions/user-theme/name     # 'WhiteSur-Dark'
-gnome-extensions list --enabled | wc -l                    # 16
+gnome-extensions list --enabled | wc -l                    # 17
 ```
 
 `gsettings get org.gnome.shell.extensions.user-theme name` fails with
@@ -139,10 +139,11 @@ dconf reset -f /org/gnome/shell/extensions/liquid-glass/
 ```
 install.sh                  the installer
 scripts/capture.sh          re-snapshot this machine into the repo
+scripts/build_glass_dark.py generate the liquid-glass dock icon variants
 dconf/
   desktop-theme.ini         490 keys, 47 sections — loaded with `dconf load /`
 extensions/
-  extensions.txt            the 16 uuids to enable
+  extensions.txt            the 17 uuids to enable
   installed/<uuid>/         the exact running code of each extension
 config/
   gtk-3.0/ gtk-4.0/         GTK config, CSS overrides, assets
@@ -154,6 +155,7 @@ docs/
   02-settings-reference.md  what each dconf section controls
   03-extensions.md          per-extension purpose and key settings
   04-css.md                 every CSS override and why it exists
+  05-dock-icons.md          the dock icon themes, the recipe, why an overlay theme
 ```
 
 `scripts/capture.sh` regenerates everything from a live desktop — run it after
@@ -178,9 +180,10 @@ Read this before filing a bug.
 - **SF Pro is not shipped.** It is Apple-licensed. The theme works without it;
   only `SF Pro Text` (one weight) was present on the source machine anyway.
 - **Stale entries are dropped on purpose.** The source machine's
-  `enabled-extensions` listed 30 uuids for 16 installed extensions — the other 14
+  `enabled-extensions` listed 30 uuids for the 16 extensions installed at the time —
+  the other 14
   pointed at directories that no longer exist and failed silently at login. The
-  installer enables the 16 that exist. The original 30-entry list is quoted in
+  installer enables only the extensions that exist on disk. The original 30-entry list is quoted in
   `docs/02-settings-reference.md` if you want it back.
 - **Personal data is excluded.** Calculator history, calendar/mail accounts,
   per-app notification rules, file-chooser state, the shell's command history and
@@ -207,6 +210,7 @@ Themes and extensions are other people's work, vendored here for reproduction:
 - [Blur my Shell](https://github.com/aunetx/blur-my-shell) — aunetx
 - [Lintel](https://github.com/eliotBenitez/lintel) — eliotBenitez
 - [Liquid Glass](https://github.com/ryohsuke1231/liquid-glass) — ryohsuke1231
+- [Spotlight](https://github.com/itsnin/spotlight) — itsnin
 - [Dash2Dock Motion](https://github.com/Unmade760/dash2dock-motion) — Unmade760
 - [Astra Monitor](https://github.com/AstraExt/astra-monitor) — AstraExt
 - [Just Perfection](https://gitlab.com/justperfection.channel/just-perfection-desktop),

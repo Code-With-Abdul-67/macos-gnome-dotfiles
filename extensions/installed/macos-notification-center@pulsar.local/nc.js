@@ -414,6 +414,88 @@ class MacOSNotificationCenter {
         this._path = h.path;
     }
 
+    /* Banner placement: macOS drops notification banners in the top-right
+     * corner, GNOME centres them.
+     *
+     * Measured on this build (dump behind /tmp/pulsar-nc-debug):
+     *   tray   full monitor width, below the panel
+     *   bin    `_bannerBin`, x_expand=true, x_align=CENTER -- but the tray's
+     *          BinLayout ignores that alignment and lays the bin out at x=0
+     *          the moment it stops expanding, so aligning the BIN cannot work.
+     *   banner FILL + x_expand=true, so it stretches over the whole bin and
+     *          only the theme's `width: 34em` keeps it narrow, which St
+     *          centres inside the allocation.
+     * So the bin is restored to exactly what the shell built and the banner
+     * itself is pinned to the right edge. The banner is a fresh actor for
+     * every notification, hence the `notify::visible` hook. */
+    _placeBanner() {
+        const mt = Main.messageTray;
+        const bin = mt?._bannerBin;
+        if (!bin)
+            return;
+        bin.x_expand = true;
+        bin.set_x_align(Clutter.ActorAlign.CENTER);
+
+        const id = mt.connect('notify::visible', () => {
+            if (!mt.visible || !mt._banner)
+                return;
+            const ban = mt._banner;
+            const aid = ban.connect('notify::allocation',
+                () => this._offsetBanner());
+            this._ids.push([ban, aid]);
+            this._offsetBanner();
+            if (debugOn()) {
+                GLib.timeout_add(GLib.PRIORITY_DEFAULT, 400, () => {
+                    this._dumpBanner('shown+400ms');
+                    return GLib.SOURCE_REMOVE;
+                });
+            }
+        });
+        this._ids.push([mt, id]);
+        if (debugOn())
+            this._dumpBanner('enable');
+    }
+
+    /* The banner is centred by St, not by an alignment property: the theme
+     * gives `.notification-banner` a fixed `width: 34em` and St centres a
+     * fixed-width box inside whatever allocation it gets, so x_align on the
+     * bin and on the banner both do nothing (measured). A transform is not
+     * part of layout, so it moves the banner without touching the hover
+     * region, the click targets or the slide-in animation. Re-applied on
+     * every allocation because the banner is a new actor per notification
+     * and its width is not known until it has been laid out. */
+    _offsetBanner() {
+        const mt = Main.messageTray;
+        const ban = mt?._banner;
+        if (!ban)
+            return;
+        const trayW = mt.width;
+        const banW = ban.width;
+        if (!trayW || !banW)
+            return;
+        const gap = 12;
+        const centredLeft = (trayW - banW) / 2;
+        const wantedLeft = trayW - banW - gap;
+        ban.translation_x = Math.round(wantedLeft - centredLeft);
+    }
+
+    _dumpBanner(tag) {
+        try {
+            const mt = Main.messageTray;
+            const bin = mt?._bannerBin;
+            const ban = mt?._banner;
+            const p = a => a ? `${a.get_transformed_position().join(',')} ${a.width}x${a.height}` : 'none';
+            const al = a => a ? `align=${a.x_align}/${a.y_align} exp=${a.x_expand}/${a.y_expand}` : 'none';
+            GLib.file_set_contents('/tmp/pulsar-nc-banner.txt', [
+                `tag    ${tag}`,
+                `tray   ${p(mt)}`,
+                `bin    ${p(bin)} ${al(bin)}`,
+                `banner ${p(ban)} ${al(ban)} tx=${ban?.translation_x}`,
+            ].join('\n') + '\n');
+        } catch (e) {
+        }
+    }
+
     enable() {
         ICON_DIR = `${this._path}/icons`;
         this._dateMenu = Main.panel.statusArea.dateMenu;
@@ -460,6 +542,7 @@ class MacOSNotificationCenter {
         }
 
         this._applyTransparentContainer(true);
+        this._placeBanner();
         this._initCalendarProxy();
         const uiStartedAt = debugOn() ? GLib.get_monotonic_time() : 0;
         this._buildUI();

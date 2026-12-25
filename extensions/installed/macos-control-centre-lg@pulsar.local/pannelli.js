@@ -1965,6 +1965,82 @@ export function crea(ext, h) {
 }
 
 /* -------------------------------------------------------------------------
+ * Dock icons in colour (dash2dock-motion).
+ *
+ * appIcons.js DockAbstractAppIcon._createIcon() added
+ *   new Clutter.DesaturateEffect({ factor: 1.0 })
+ * to every dock icon, which is why the whole dock read as monochrome while the
+ * icon art is coloured. The line is removed from that file; this override makes
+ * it live on a reload and also strips the effect from the icons that already
+ * exist (a prototype patch alone only affects icons created later).
+ * Idempotent; a no-op once the file on disk is the running code.
+ * ---------------------------------------------------------------------- */
+{
+    const D2D_APP_ICONS = 'file:///home/dark/.local/share/gnome-shell/extensions/' +
+        'dash2dock-motion@unmade.space/appIcons.js';
+    global.__desatStripped = global.__desatStripped ?? 0;
+
+    const stripDesat = actor => {
+        if (!actor?.get_effects)
+            return 0;
+        let n = 0;
+        for (const e of actor.get_effects()) {
+            if (e instanceof Clutter.DesaturateEffect) {
+                actor.remove_effect(e);
+                n++;
+            }
+        }
+        global.__desatStripped += n;
+        return n;
+    };
+
+    const sweep = () => {
+        const walk = actor => {
+            for (const c of actor.get_children()) {
+                if (c.has_style_class_name?.('dash-item-container')) {
+                    stripDesat(c.child);
+                    if (c.child?.child)
+                        stripDesat(c.child.child);
+                }
+                walk(c);
+            }
+        };
+        try {
+            walk(Main.layoutManager.uiGroup);
+        }
+        catch (e) {
+            // never break the panel for a cosmetic fix
+        }
+    };
+    global.__desatSweep = sweep;
+
+    import(D2D_APP_ICONS).then(mod => {
+        const proto = mod?.DockAbstractAppIcon?.prototype;
+        if (proto && !proto._createIcon?._noDesat) {
+            const orig = proto._createIcon;
+            const patched = function (size) {
+                const icon = orig.call(this, size);
+                stripDesat(icon);
+                if (icon?.child)
+                    stripDesat(icon.child);
+                return icon;
+            };
+            patched._noDesat = true;
+            proto._createIcon = patched;
+        }
+        sweep();
+        GLib.timeout_add(GLib.PRIORITY_DEFAULT, 800, () => {
+            sweep();
+            return GLib.SOURCE_REMOVE;
+        });
+        GLib.timeout_add(GLib.PRIORITY_DEFAULT, 2500, () => {
+            sweep();
+            return GLib.SOURCE_REMOVE;
+        });
+    }).catch(e => console.warn(`macos-cc: dock colour override skipped: ${e}`));
+}
+
+/* -------------------------------------------------------------------------
  * Dock-glass geometry probe (temporary; file-triggered, safe when absent).
  *
  *   printf '{"x":300}' > ~/.cache/dock-probe.json   # synthetic hover at x

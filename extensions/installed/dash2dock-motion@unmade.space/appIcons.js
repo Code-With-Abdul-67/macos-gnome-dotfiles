@@ -791,9 +791,6 @@ export const DockAbstractAppIcon = GObject.registerClass({
 
     icon.set_size(iconSize, iconSize);
 
-    const effect = new Clutter.DesaturateEffect({ factor: 1.0 });
-    icon.add_effect(effect);
-
     return icon;
 }
 	

@@ -27,7 +27,7 @@ capturing a dconf tree.
 | `org/gnome/desktop/sound` | system sounds | `event-sounds=false`, `theme-name='__custom'` |
 | `org/gnome/desktop/notifications` | banners | `show-banners=false` — the macOS drawer in this setup replaces them |
 | `org/gnome/mutter` | window manager | `workspaces-only-on-primary=true` |
-| `org/gnome/shell` | shell | `enabled-extensions` (16 uuids, see below), `disabled-extensions=@as []`, `favorite-apps` (19 entries, the dock order), `last-selected-power-profile='performance'`, `app-picker-layout` (app-grid arrangement), `disable-user-extensions=false` |
+| `org/gnome/shell` | shell | `enabled-extensions` (17 uuids, see below), `disabled-extensions=@as []`, `favorite-apps` (18 entries, the dock order), `last-selected-power-profile='performance'`, `app-picker-layout` (app-grid arrangement), `disable-user-extensions=false` |
 | `org/gnome/shell/keybindings` | shell keys | `screenshot=['<Control>p']`, `toggle-message-tray=['<Super>m']` |
 | `org/gnome/settings-daemon/plugins/color` | Night Light | `night-light-enabled=true`, `night-light-temperature=4288`, schedule 23:00→11:00 |
 | `org/gnome/settings-daemon/plugins/media-keys` | media keys | `volume-up/down=['<Control>Up/Down']`, `screensaver=['<Control>l']`, `control-center=['<Shift><Control>s']`, three custom bindings (`<Super>space` → ulauncher, two Zoom hotkey bridges) |
@@ -35,7 +35,7 @@ capturing a dconf tree.
 
 ## Extension sections
 
-Everything under `org/gnome/shell/extensions/` belongs to one of the 16 installed
+Everything under `org/gnome/shell/extensions/` belongs to one of the 17 installed
 extensions. Per-extension purpose and the keys that matter are in
 [03-extensions.md](03-extensions.md). The full key list is in the keyfile; the
 largest sections are:
@@ -54,8 +54,9 @@ largest sections are:
 ## Two keys worth understanding before you change anything
 
 **`enabled-extensions` is a whitelist, and it drifts.** The source machine had 30
-uuids for 16 installed extensions; the 14 extras pointed at directories that no
-longer existed and failed silently at login. The shipped file lists only the 16
+uuids for the 16 extensions installed at the time; the 14 extras pointed at
+directories that no longer existed and failed silently at login. The shipped file
+lists only the extensions that exist
 that exist. The original list, for reference:
 
 ```

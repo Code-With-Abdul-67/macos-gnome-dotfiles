@@ -1,4 +1,4 @@
-# 03 — The 16 extensions
+# 03 — The 17 extensions
 
 All of them are vendored under `extensions/installed/<uuid>/` — the exact code that
 was running, including local patches. `extensions/extensions.txt` is the enable
@@ -22,6 +22,7 @@ list `install.sh` applies.
 | 14 | `CoverflowAltTab@palatis.blogspot.com` | Coverflow Alt-Tab 88 | EGO | macOS-style window switcher |
 | 15 | `compiz-alike-magic-lamp-effect@hermes83.github.com` | Compiz alike magic lamp 25 | EGO | the genie minimise/restore animation |
 | 16 | `alcatraz@saikatnjm.github.io` | Alcatraz | [saikatnjm](https://github.com/saikatnjm/alcatraz) | app-launch UI |
+| 17 | `spotlight@nin` | Spotlight 15 (2026.15) | [itsnin](https://github.com/itsnin/spotlight) | `Ctrl+Space` launcher: apps, files, calculator, system actions, settings panels |
 
 Four of them (`@pulsar.local`) plus the SysMon bar are local work — they exist
 nowhere upstream, which is why the code is committed rather than fetched.

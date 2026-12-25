@@ -11,7 +11,7 @@ read from that machine, not from memory.
 | Session | GNOME, **Wayland** (`XDG_SESSION_TYPE=wayland`) |
 | Shell | **GNOME Shell 50.5** |
 | Display | 1920x1200, scale factor 1 |
-| Shell extensions on disk | 16 |
+| Shell extensions on disk | 17 |
 | Theme directories in `~/.themes` | 121 (only `WhiteSur-Dark` is shipped here) |
 | Icon themes in `~/.local/share/icons` | 11 |
 | Cursor themes in `~/.icons` | 3 (`Apple-cursors`, `WhiteSur-cursors`, `WhPbqU-MacTahoe`) |
@@ -24,7 +24,7 @@ the desktop, not what any `.ini` file claims.
 | Key | Value |
 |---|---|
 | `org.gnome.desktop.interface gtk-theme` | `WhiteSur-Dark` |
-| `org.gnome.desktop.interface icon-theme` | `MacTahoe-Glass` |
+| `org.gnome.desktop.interface icon-theme` | `MacTahoe-GlassDock` (one-icon overlay over `MacTahoe-Glass` — see [05](05-dock-icons.md)) |
 | `org.gnome.desktop.interface cursor-theme` | `MacTahoe-light` |
 | `org.gnome.desktop.interface color-scheme` | `prefer-dark` |
 | `org.gnome.desktop.interface accent-color` | `slate` (overridden to `#0A84FF` in CSS) |

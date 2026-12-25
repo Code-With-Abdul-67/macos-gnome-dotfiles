@@ -12,5 +12,6 @@ liquid-glass@thinkingcoding1231.gmail.com
 macos-control-centre-lg@pulsar.local
 macos-notification-center@pulsar.local
 monitor@astraext.github.io
+spotlight@nin
 sysmon@pulsar.local
 user-theme@gnome-shell-extensions.gcampax.github.com

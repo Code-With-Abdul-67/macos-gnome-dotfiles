@@ -3,7 +3,7 @@
 #  macOS-style GNOME — one-shot installer
 #
 #  Rebuilds this exact desktop on another GNOME 45+ machine: shell theme,
-#  GTK theme, icons, cursors, wallpaper, 16 shell extensions with their
+#  GTK theme, icons, cursors, wallpaper, 17 shell extensions with their
 #  settings, and the GTK/shell CSS overrides that make it read as macOS.
 #
 #  Usage:
@@ -290,7 +290,7 @@ else
   for f in gtk-theme icon-theme cursor-theme; do
     case "$f" in
       gtk-theme)    want="WhiteSur-Dark";   got="$(gsettings get org.gnome.desktop.interface gtk-theme | tr -d "'")" ;;
-      icon-theme)   want="MacTahoe-Glass";  got="$(gsettings get org.gnome.desktop.interface icon-theme | tr -d "'")" ;;
+      icon-theme)   want="MacTahoe-GlassDock";  got="$(gsettings get org.gnome.desktop.interface icon-theme | tr -d "'")" ;;
       cursor-theme) want="MacTahoe-light";  got="$(gsettings get org.gnome.desktop.interface cursor-theme | tr -d "'")" ;;
     esac
     [[ "$got" == "$want" ]] && ok "$f = $want" || warn "$f is '$got', expected '$want'"

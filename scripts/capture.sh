@@ -192,7 +192,9 @@ for d in "$EXT_DIR"/*; do
   fi
   # strip editor/agent leftovers from the copy
   find "$ROOT/extensions/installed/$uuid" \( -name '*.bak' -o -name '*.backup' -o -name '*.before-*' \
-        -o -name '*.stock-*' -o -name '*.withfix-*' -o -name '.git' \) -prune -exec rm -rf {} + 2>/dev/null || true
+        -o -name '*.stock-*' -o -name '*.withfix-*' -o -name '*.predesat-*' \
+        -o -name '*.pre-[0-9]*' -o -name '*.opaque-*' -o -name '.git' \) \
+        -prune -exec rm -rf {} + 2>/dev/null || true
 done
 say "extensions -> extensions/installed ($(ls -1 "$ROOT/extensions/installed" | wc -l) dirs)"
 
@@ -236,7 +238,13 @@ if (( ASSETS )); then
     printf '  %-46s %s\n' "$(basename "$dst")" "$(du -h "$dst" | cut -f1)"
   }
   [[ -d "$THEME_DIR/$theme" ]] && pack "$THEME_DIR/$theme" "$ROOT/assets/themes/$theme.tar.zst"
-  [[ -d "$ICON_DIR/MacTahoe-Glass" ]] && pack "$ICON_DIR/MacTahoe-Glass" "$ROOT/assets/icons/MacTahoe-Glass.tar.zst"
+  # icon-theme.cache is a generated binary index; the *.pre-* / *.opaque-* files
+  # are local A/B copies of a single icon, not part of the theme
+  ICON_EXCLUDES=(--exclude=icon-theme.cache --exclude='*.pre-*' --exclude='*.opaque-*' --exclude='*.bak')
+  [[ -d "$ICON_DIR/MacTahoe-Glass" ]] && pack "$ICON_DIR/MacTahoe-Glass" "$ROOT/assets/icons/MacTahoe-Glass.tar.zst" "${ICON_EXCLUDES[@]}"
+  [[ -d "$ICON_DIR/MacTahoe-GlassDark" ]] && pack "$ICON_DIR/MacTahoe-GlassDark" "$ROOT/assets/icons/MacTahoe-GlassDark.tar.zst" "${ICON_EXCLUDES[@]}"
+  # the active theme: a thin overlay over MacTahoe-Glass (see docs/05-dock-icons.md)
+  [[ -d "$ICON_DIR/MacTahoe-GlassDock" ]] && pack "$ICON_DIR/MacTahoe-GlassDock" "$ROOT/assets/icons/MacTahoe-GlassDock.tar.zst" "${ICON_EXCLUDES[@]}"
   # parent icon theme: cursors are not needed (cursor theme is separate)
   [[ -d "$ICON_DIR/MacTahoe-dark" ]] && pack "$ICON_DIR/MacTahoe-dark" "$ROOT/assets/icons/MacTahoe-dark.tar.zst" \
       --exclude=cursors --exclude=cursors_scalable --exclude=icon-theme.cache
